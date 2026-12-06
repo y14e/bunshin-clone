@@ -53,7 +53,7 @@ function createErrorInstance(error: Error_, settings: Options, refs: Refs): Erro
   // AggregateError
   if (error instanceof AggregateError) {
     return new AggregateError(
-      error.errors.map((e) => clone(e, settings, refs)),
+      error.errors.map((v) => clone(v, settings, refs)),
       message,
     );
   }

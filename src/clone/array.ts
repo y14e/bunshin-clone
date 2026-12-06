@@ -9,7 +9,7 @@ type ReadonlyArray_ = ReadonlyArray<unknown>;
 export function cloneArray(array: ReadonlyArray_, settings: Options, refs: Refs): Array_ {
   const result = isPrimitiveArray(array)
     ? array.slice() // Fast path: primitive array
-    : array.map((i) => clone(i, settings, refs));
+    : array.map((v) => clone(v, settings, refs));
   refs.set(array, result); // [Refs]
   return result;
 }
