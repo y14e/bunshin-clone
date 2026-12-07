@@ -15,5 +15,5 @@ export function cloneArray(array: ReadonlyArray_, settings: Options, refs: Refs)
 }
 
 export function isPrimitiveArray(array: ReadonlyArray_): boolean {
-  return array.every((i) => !isObject(i));
+  return array.every((v) => !isObject(v));
 }
