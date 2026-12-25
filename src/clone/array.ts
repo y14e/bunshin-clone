@@ -14,7 +14,7 @@ export function cloneArray(array: ReadonlyArray_, settings: Options, refs: Refs)
     return result;
   }
 
-  let result: Array_ = new Array(array.length);
+  let result: Array_ = [];
   refs.set(array, result); // [Refs]
   result = array.map((v) => clone(v, settings, refs));
   return result;

@@ -1,6 +1,6 @@
 {
   "name": "bunshin-clone",
-  "version": "2.0.20",
+  "version": "2.1.0",
   "description": "High-performance deep clone utility with descriptor support",
   "keywords": [
     "array",
