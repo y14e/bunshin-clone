@@ -7,10 +7,16 @@ type Array_ = unknown[];
 type ReadonlyArray_ = ReadonlyArray<unknown>;
 
 export function cloneArray(array: ReadonlyArray_, settings: Options, refs: Refs): Array_ {
-  const result = isPrimitiveArray(array)
-    ? array.slice() // Fast path: primitive array
-    : array.map((v) => clone(v, settings, refs));
+  // Fast path: primitive array
+  if (isPrimitiveArray(array)) {
+    const result = array.slice();
+    refs.set(array, result); // [Refs]
+    return result;
+  }
+
+  let result: Array_ = new Array(array.length);
   refs.set(array, result); // [Refs]
+  result = array.map((v) => clone(v, settings, refs));
   return result;
 }
 
